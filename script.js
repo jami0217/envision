@@ -408,3 +408,7 @@ document.getElementById("downloadBtn").addEventListener("click", () =>
 {
   gtag("event", "download_poster");
 });
+
+// 導覽列
+document.getElementById("navLogo").addEventListener("click", e => { e.preventDefault(); location.reload(); });
+document.getElementById("navCreate").addEventListener("click", e => { e.preventDefault(); document.getElementById("startBtn").click(); });

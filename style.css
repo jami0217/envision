@@ -377,3 +377,24 @@ body::after {
   background: rgba(255,255,255,0.08);  /* 底色 */
   border-color: #b7b5b5;               /* 邊框顏色 */
 }
+
+/* 導覽列 */
+.nav {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 32px;
+}
+.nav a { 
+  color: #fff; 
+  text-decoration: none; 
+  font-size: 13px; 
+  font-weight: 700; 
+  letter-spacing: 3px; 
+}
+.nav-logo { font-size: 16px; font-weight: 900; }
+.nav-links { display: flex; gap: 28px; }
+.nav a:hover { color: #ffe600; }
