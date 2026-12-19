@@ -145,9 +145,8 @@ body::after {
 
 .option:hover { background: rgba(255,255,255,0.15); }
 .option.selected { 
-    background: #ff5e5e; 
-    border-color: #6992fb; 
-    border-width: 4px;
+    background: #ff860e; 
+    border-color: #ff860e; 
 }
 
 /* 選項四散 */
