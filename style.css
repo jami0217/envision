@@ -2,7 +2,7 @@
 
 body {
   background: #d4ffbddf;
-  color: #fff;
+  color: #9d9d9d;
   font-family: "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -230,7 +230,7 @@ body::after {
 .tag.selected { 
     background: #00e5ff; 
     border-color: #00e5ff; 
-    color: #000; 
+    color: #fff; 
 }
 
 #hashtagInput {
