@@ -39,7 +39,9 @@ function scatter(btnSelector, stepId, lastElSelector)
   const bottom = window.innerHeight - 100;
   const width = area.clientWidth;
 
-  const cols = width < 600 ? 2 : 3;
+  const maxBtnW = Math.max(...btns.map(b => b.offsetWidth));
+  const fit = Math.floor((width - 40) / (maxBtnW + 10));
+  const cols = Math.max(1, Math.min(width < 600 ? 2 : 3, fit));
   const rows = Math.ceil(btns.length / cols);
   const cellW = (width - 40) / cols;
   const cellH = (bottom - top) / rows;
@@ -280,26 +282,38 @@ document.getElementById("editBtn").addEventListener("click", () =>
   scatterOptions();
 });
 
-// Download：SVG 轉 PNG
+// Download：SVG 轉 PNG（電腦直接下載，手機顯示圖片長按儲存）
 document.getElementById("downloadBtn").addEventListener("click", () => 
 {
   const svgEl = document.getElementById("posterSvg");
-  const svgText = new XMLSerializer().serializeToString(svgEl);
+  let svgText = new XMLSerializer().serializeToString(svgEl);
+  svgText = svgText.replace('width="100%" height="100%"', 'width="600" height="800"');
   const url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgText);
+  const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 
   const img = new Image();
   img.onload = () => {
     const canvas = document.createElement("canvas");
-    canvas.width = 1200;   // 2 倍大，畫質比較好
+    canvas.width = 1200;
     canvas.height = 1600;
     canvas.getContext("2d").drawImage(img, 0, 0, 1200, 1600);
+    const dataUrl = canvas.toDataURL("image/png");
 
-    const a = document.createElement("a");
-    a.download = "envision-2027.png";
-    a.href = canvas.toDataURL("image/png");
-    a.click();
+    if (isMobile) {
+      document.getElementById("saveImg").src = dataUrl;
+      document.getElementById("saveOverlay").classList.add("show");
+    } else {
+      const a = document.createElement("a");
+      a.download = "envision-2027.png";
+      a.href = dataUrl;
+      a.click();
+    }
   };
   img.src = url;
+});
+
+document.getElementById("saveClose").addEventListener("click", () => {
+  document.getElementById("saveOverlay").classList.remove("show");
 });
 
 // GA4 事件：開始創作
