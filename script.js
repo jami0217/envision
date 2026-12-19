@@ -39,9 +39,7 @@ function scatter(btnSelector, stepId, lastElSelector)
   const bottom = window.innerHeight - 100;
   const width = area.clientWidth;
 
-  const maxBtnW = Math.max(...btns.map(b => b.offsetWidth));
-  const fit = Math.floor((width - 40) / (maxBtnW + 10));
-  const cols = Math.max(1, Math.min(width < 600 ? 2 : 3, fit));
+  const cols = width < 600 ? 2 : 3;
   const rows = Math.ceil(btns.length / cols);
   const cellW = (width - 40) / cols;
   const cellH = (bottom - top) / rows;
