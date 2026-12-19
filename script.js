@@ -281,8 +281,7 @@ document.getElementById("editBtn").addEventListener("click", () =>
 });
 
 // Download：SVG 轉 PNG（電腦直接下載，手機顯示圖片長按儲存）
-document.getElementById("downloadBtn").addEventListener("click", () => 
-{
+document.getElementById("downloadBtn").addEventListener("click", () => {
   const svgEl = document.getElementById("posterSvg");
   let svgText = new XMLSerializer().serializeToString(svgEl);
   svgText = svgText.replace('width="100%" height="100%"', 'width="600" height="800"');
