@@ -368,3 +368,12 @@ body::after {
 .next-btn { white-space: nowrap; }
 
 #create.active { height: 100vh; height: 100dvh; overflow: hidden; }
+
+/* 所有選項「未選取」時的樣式 */
+.option:not(.selected),
+.palette:not(.selected),
+.tag:not(.selected) {
+  color: #b7b5b5;                      /* 文字顏色 */
+  background: rgba(255,255,255,0.08);  /* 底色 */
+  border-color: #b7b5b5;               /* 邊框顏色 */
+}
