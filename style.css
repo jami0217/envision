@@ -1,0 +1,325 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #ffe990df;
+  color: #fff;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+.screen { display: none; min-height: 100vh; padding: 40px; }
+.screen.active { display: block; }
+
+/* 首頁 */
+#landing.active {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+#landing h1 {
+  font-size: clamp(60px, 15vw, 180px);
+  font-weight: 900;
+  letter-spacing: -4px;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #ff2e93, #ffe600, #00e5ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  position: relative;
+  z-index: 2;
+}
+
+#landing .subtitle {
+  font-size: 14px;
+  letter-spacing: 4px;
+  margin: 10px 0 30px;
+  position: relative;
+  z-index: 2;
+}
+
+#landing p { position: relative; z-index: 2; }
+
+#startBtn {
+  margin-top: 40px;
+  padding: 16px 40px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: #ffe600;
+  color: #000;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+  transition: transform 0.2s;
+}
+
+#startBtn:hover { transform: scale(1.08); }
+
+/* 背景幾何裝飾（朦朧版） */
+.shape { 
+    position: absolute; 
+    z-index: 1; 
+    filter: blur(10px); 
+    opacity: 0.9;
+}
+.circle { 
+    width: 320px; height: 320px; 
+    border-radius: 
+    50%; background: #ff6bda; 
+    top: -80px; left: -80px; 
+}
+.square { 
+    width: 240px; height: 240px; 
+    border-radius: 40%; 
+    background: #6af1e3; 
+    bottom: 40px; right: 6%; 
+    transform: rotate(20deg); 
+}
+.triangle {
+  width: 260px; height: 260px;
+  border-radius: 50%;
+  background: #b68cfd;
+  bottom: -60px; left: 15%;
+}
+
+/* 顆粒質感 */
+#landing.active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* 創作頁 */
+#create.active {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.step-label { 
+    letter-spacing: 4px; 
+    font-size: 13px; 
+    color: #59bb52; 
+    margin-bottom: 10px; 
+}
+#create h2 { 
+    font-size: clamp(28px, 6vw, 56px); 
+    font-weight: 900; 
+    margin-bottom: 40px; 
+}
+
+.options { 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 16px; 
+    justify-content: center; 
+    max-width: 700px; 
+}
+
+.option {
+  padding: 16px 32px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #fff;
+  background: transparent;
+  border: 2px solid #fff;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.option:hover { background: rgba(255,255,255,0.15); }
+.option.selected { 
+    background: #ff5e5e; 
+    border-color: #6992fb; 
+    border-width: 4px;
+}
+
+/* 選項四散 */
+#create.active { position: relative; overflow: hidden; }
+
+.options {
+  position: static;
+  max-width: none;
+  display: block;
+}
+
+.option {
+  position: absolute;
+  z-index: 2;
+}
+
+#create .step-label, #create h2 { 
+    position: relative; 
+    z-index: 3; 
+    pointer-events: none; 
+}
+
+/* 步驟切換 */
+.step { display: none; width: 100%; text-align: center; }
+.step.active { display: block; }
+#step1.active { position: static; }
+
+.palette-options { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; max-width: 700px; margin: 0 auto; }
+.palette {
+  padding: 20px 36px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #fff;
+  background: transparent;
+  border: 2px solid #fff;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.palette:hover { background: rgba(255,255,255,0.15); }
+.palette.selected { 
+    background: #ffe600; 
+    border-color: #ffe600; 
+    color: #000; 
+}
+
+.next-btn {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  padding: 14px 40px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  background: #ffe600;
+  color: #000;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  display: none;
+}
+#create.active .next-btn { display: block; }
+
+/* Step 3 Hashtag */
+.tag {
+  padding: 14px 28px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #fff;
+  background: transparent;
+  border: 2px solid #fff;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.tag:hover { background: rgba(255,255,255,0.15); }
+.tag.selected { 
+    background: #00e5ff; 
+    border-color: #00e5ff; 
+    color: #000; 
+}
+
+#hashtagInput {
+  display: block;
+  margin: 30px auto 0;
+  width: min(420px, 90%);
+  padding: 14px 20px;
+  font-size: 16px;
+  color: #fff;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid #fff;
+  text-align: center;
+  outline: none;
+}
+#hashtagInput:focus { border-bottom-color: #ffe600; }
+
+/* 配色、Hashtag 也四散 */
+.palette-options { display: block; max-width: none; }
+.palette, .tag { position: absolute; z-index: 2; }
+#hashtagInput { position: relative; z-index: 3; }
+
+@media (max-width: 600px) {
+  .option, .palette, .tag { 
+    padding: 10px 16px; 
+    font-size: 13px; 
+    letter-spacing: 1px; }
+}
+
+/* 自己輸入的 Hashtag 變成跟選取後一樣的樣式 */
+#hashtagInput:not(:placeholder-shown) {
+  background: #00e5ff;
+  color: #000;
+  border: 2px solid #00e5ff;
+  border-radius: 50px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* Step 4 與結果頁 */
+#step4 #summary { font-size: 18px; line-height: 2; letter-spacing: 2px; }
+#posterBox { 
+    width: min(420px, 90%); 
+    aspect-ratio: 3 / 4; 
+    background: #222; 
+    margin: 0 auto 20px; 
+}
+#resultInfo { text-align: center; letter-spacing: 2px; }
+#resultInfo { word-break: keep-all; overflow-wrap: anywhere; padding: 0 20px; }
+
+#posterBox { background: none; }
+
+/* 文字開關 */
+.toggle { 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    gap: 10px; 
+    margin-top: 30px; 
+    letter-spacing: 2px; 
+    cursor: pointer; 
+    position: relative; 
+    z-index: 3; 
+}
+.toggle input { 
+    width: 20px; 
+    height: 20px; 
+    accent-color: #ffe600; 
+    cursor: pointer; 
+}
+
+/* 結果頁按鈕 */
+.result-btns { 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 12px; 
+    justify-content: center; 
+    margin-top: 24px; 
+}
+.result-btn {
+  padding: 12px 28px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #000;
+  background: #ffe600;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+}
+.result-btn:hover { transform: scale(1.06); }
