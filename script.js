@@ -27,21 +27,25 @@ document.querySelectorAll("#energyOptions .option").forEach(btn =>
   });
 });
 
-// 讓選項四散在畫面上（格子法：不重疊、不擋標題）
-// 通用四散函式：格子法，不重疊、不擋標題/輸入框/NEXT
-function scatter(btnSelector, stepId, lastElSelector, forceCols) 
+// 通用四散函式（防重疊版）
+function scatter(btnSelector, stepId, lastElSelector) 
 {
   const area = document.getElementById("create");
   const lastEl = document.querySelector("#" + stepId + " " + lastElSelector);
   const btns = Array.from(document.querySelectorAll(btnSelector));
 
-  const top = lastEl.getBoundingClientRect().bottom + 30;
-  const bottom = window.innerHeight - 100;
+  const top = lastEl.getBoundingClientRect().bottom + 20;
+  const bottom = window.innerHeight - 90;
   const width = area.clientWidth;
+  const small = width < 600;
 
-  const cols = forceCols || (width < 600 ? 2 : 3);
+  // 依最寬的按鈕決定欄數，放不下就減少欄數
+  const maxBtnW = Math.max(...btns.map(b => b.offsetWidth));
+  const fit = Math.floor((width - 30) / (maxBtnW + 10));
+  const cols = Math.max(1, Math.min(small ? 2 : 3, fit));
+
   const rows = Math.ceil(btns.length / cols);
-  const cellW = (width - 40) / cols;
+  const cellW = (width - 30) / cols;
   const cellH = (bottom - top) / rows;
 
   const cells = [];
@@ -52,11 +56,12 @@ function scatter(btnSelector, stepId, lastElSelector, forceCols)
 
   btns.forEach((btn, i) => {
     const cell = cells[i];
-    const maxX = Math.max(0, cellW - btn.offsetWidth);
-    const maxY = Math.max(0, cellH - btn.offsetHeight);
-    btn.style.left = 20 + cell.c * cellW + Math.random() * maxX + "px";
+    const maxX = Math.max(0, cellW - btn.offsetWidth - 6);
+    const maxY = Math.max(0, cellH - btn.offsetHeight - 6);
+    const tilt = small ? 3 : 6;
+    btn.style.left = 15 + cell.c * cellW + Math.random() * maxX + "px";
     btn.style.top = top + cell.r * cellH + Math.random() * maxY + "px";
-    btn.style.transform = "rotate(" + (Math.random() * 12 - 6) + "deg)";
+    btn.style.transform = "rotate(" + (Math.random() * tilt * 2 - tilt) + "deg)";
   });
 }
 
