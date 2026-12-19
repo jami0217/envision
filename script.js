@@ -245,6 +245,10 @@ function generatePoster()
     }
   }
 
+  // 顆粒質感（畫進 SVG，下載也會有）
+  svg += '<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>';
+  svg += '<rect width="600" height="800" filter="url(#grain)" opacity="0.25" style="mix-blend-mode:overlay"/>';
+
   svg += '</svg>';
   currentArt = svg;   // 把圖案存起來
   renderPoster();     // 顯示（依開關決定要不要加文字）
