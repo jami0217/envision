@@ -324,14 +324,16 @@ body {
 }
 .result-btn:hover { transform: scale(1.06); }
 
-/* 首頁使用說明 */
+/* 首頁使用說明（對齊版） */
 .howto {
   list-style: none;
-  margin-top: 28px;
+  margin: 28px auto 0;
+  width: fit-content;
+  text-align: left;
   font-size: 14px;
   letter-spacing: 2px;
   line-height: 2.2;
   position: relative;
   z-index: 2;
 }
-.howto b { color: #fff; margin-right: 10px; }
+.howto b { display: inline-block; width: 36px; color: #fff; }
