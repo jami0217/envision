@@ -57,6 +57,7 @@ function scatter(btnSelector, stepId)
     "#" + stepId + " .step-label, #" + stepId + " h2, #" + stepId + " #hashtagInput"
   ).forEach(el => blocked.push(toRect(el, 14)));
   blocked.push(toRect(document.getElementById("nextBtn"), 26));
+  blocked.push(toRect(document.getElementById("homeLogo"), 14));
 
   const placed = [];
   const margin = 12;
@@ -436,4 +437,10 @@ document.getElementById("navFeedback").addEventListener("click", e => {
 document.getElementById("feedbackBack").addEventListener("click", () => {
   document.getElementById("feedback").classList.remove("active");
   document.getElementById("landing").classList.add("active");
+});
+
+// 全站 logo：回首頁
+document.getElementById("homeLogo").addEventListener("click", e => {
+  e.preventDefault();
+  location.reload();
 });
