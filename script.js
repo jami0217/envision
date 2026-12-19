@@ -317,3 +317,44 @@ document.querySelectorAll("#paletteOptions .palette").forEach(btn =>
     gtag("event", "select_palette", { palette_name: btn.dataset.value });
   });
 });
+
+// GA4 事件：選擇 Hashtag（預設標籤）
+document.querySelectorAll("#hashtagOptions .tag").forEach(btn => 
+{
+  btn.addEventListener("click", () => {
+    if (btn.classList.contains("selected")) {
+      gtag("event", "add_hashtag", { hashtag_name: btn.dataset.value, source: "preset" });
+    }
+  });
+});
+
+// GA4 事件：自己輸入 Hashtag（輸入完離開輸入框才算一次）
+document.getElementById("hashtagInput").addEventListener("change", () => 
+{
+  if (document.getElementById("hashtagInput").value.trim()) {
+    gtag("event", "add_hashtag", { source: "custom" });
+  }
+});
+
+// GA4 事件：生成作品（按下 GENERATE 進入結果頁）
+document.getElementById("nextBtn").addEventListener("click", () => 
+{
+  if (document.getElementById("result").classList.contains("active")) {
+    gtag("event", "generate_artwork", {
+      energy: choices.energy.join("+"),
+      palette: choices.palette
+    });
+  }
+});
+
+// GA4 事件：重新生成
+document.getElementById("againBtn").addEventListener("click", () => 
+{
+  gtag("event", "regenerate_artwork");
+});
+
+// GA4 事件：下載海報
+document.getElementById("downloadBtn").addEventListener("click", () => 
+{
+  gtag("event", "download_poster");
+});
