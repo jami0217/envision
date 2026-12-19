@@ -2,7 +2,7 @@
 
 body {
   background: #d4ffbddf;
-  color: #9d9d9d;
+  color: #b7b5b5;
   font-family: "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -335,7 +335,7 @@ body::after {
   position: relative;
   z-index: 2;
 }
-.howto b { display: inline-block; width: 36px; color: #fff; }
+.howto b { display: inline-block; width: 36px; color: #b7b5b5; }
 
 /* 光暈緩慢漂浮 */
 @keyframes float1 { 0%,100% { translate: 0 0; scale: 1; } 50% { translate: 60px 40px; scale: 1.15; } }
