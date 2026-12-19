@@ -206,6 +206,9 @@ function generatePoster()
   let svg = '<svg id="posterSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">';
   svg += '<rect width="600" height="800" fill="' + p.bg + '"/>';
 
+  svg += '<filter id="soft" filterUnits="userSpaceOnUse" x="0" y="0" width="600" height="800"><feGaussianBlur stdDeviation="4"/></filter>';
+  svg += '<g filter="url(#soft)">';
+
   for (let i = 0; i < count; i++) {
     const color = pick(p.colors);
     let x = rand(40, 560);
@@ -245,6 +248,7 @@ function generatePoster()
     }
   }
 
+  svg += '</g>';
   // 顆粒質感（畫進 SVG，下載也會有）
   svg += '<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>';
   svg += '<rect width="600" height="800" filter="url(#grain)" opacity="0.25" style="mix-blend-mode:overlay"/>';
