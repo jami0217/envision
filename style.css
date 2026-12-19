@@ -323,3 +323,15 @@ body {
   cursor: pointer;
 }
 .result-btn:hover { transform: scale(1.06); }
+
+/* 首頁使用說明 */
+.howto {
+  list-style: none;
+  margin-top: 28px;
+  font-size: 14px;
+  letter-spacing: 2px;
+  line-height: 2.2;
+  position: relative;
+  z-index: 2;
+}
+.howto b { color: #ffe600; margin-right: 10px; }
