@@ -293,3 +293,27 @@ document.getElementById("downloadBtn").addEventListener("click", () =>
   };
   img.src = url;
 });
+
+// GA4 事件：開始創作
+document.getElementById("startBtn").addEventListener("click", () => 
+{
+  gtag("event", "start_creating");
+});
+
+// GA4 事件：選擇主題（每點一個就記一次）
+document.querySelectorAll("#energyOptions .option").forEach(btn => 
+{
+  btn.addEventListener("click", () => {
+    if (btn.classList.contains("selected")) {
+      gtag("event", "select_energy", { energy_name: btn.dataset.value });
+    }
+  });
+});
+
+// GA4 事件：選擇配色
+document.querySelectorAll("#paletteOptions .palette").forEach(btn => 
+{
+  btn.addEventListener("click", () => {
+    gtag("event", "select_palette", { palette_name: btn.dataset.value });
+  });
+});
