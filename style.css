@@ -89,12 +89,12 @@ body {
   bottom: -60px; left: 15%;
 }
 
-/* 顆粒質感 */
-#landing.active::after {
+/* 顆粒質感（全站） */
+body::after {
   content: "";
-  position: absolute;
+  position: fixed;
   inset: 0;
-  z-index: 3;
+  z-index: 999;
   pointer-events: none;
   opacity: 0.35;
   mix-blend-mode: overlay;
