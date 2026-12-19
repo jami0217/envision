@@ -395,7 +395,7 @@ body::after {
   font-weight: 700; 
   letter-spacing: 3px; 
 }
-.nav-logo { font-size: 16px; font-weight: 900; }
+.nav-logo { font-size: 25px; font-weight: 900; }
 .nav-links { display: flex; gap: 28px; }
 .nav a:hover { color: #ffe600; }
 
