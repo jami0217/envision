@@ -411,3 +411,14 @@ body::after {
 .about-text { max-width: 560px; line-height: 2; letter-spacing: 1px; margin-bottom: 30px; }
 .about-text p { margin-bottom: 16px; }
 .about-small { font-size: 12px; letter-spacing: 3px; color: #ffe600; }
+
+/* Feedback 分頁 */
+#feedback.active {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+#feedback h2 { font-size: clamp(36px, 9vw, 90px); font-weight: 900; margin-bottom: 30px; }
+a.result-btn { text-decoration: none; display: inline-block; }

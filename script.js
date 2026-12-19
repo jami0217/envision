@@ -425,3 +425,17 @@ document.getElementById("aboutBack").addEventListener("click", () =>
   document.getElementById("about").classList.remove("active");
   document.getElementById("landing").classList.add("active");
 });
+
+// Feedback 分頁
+document.getElementById("navFeedback").addEventListener("click", e => {
+  e.preventDefault();
+  document.getElementById("landing").classList.remove("active");
+  document.getElementById("feedback").classList.add("active");
+});
+document.getElementById("feedbackBack").addEventListener("click", () => {
+  document.getElementById("feedback").classList.remove("active");
+  document.getElementById("landing").classList.add("active");
+});
+document.getElementById("feedbackLink").addEventListener("click", () => {
+  gtag("event", "open_feedback");
+});
