@@ -412,3 +412,16 @@ document.getElementById("downloadBtn").addEventListener("click", () =>
 // 導覽列
 document.getElementById("navLogo").addEventListener("click", e => { e.preventDefault(); location.reload(); });
 document.getElementById("navCreate").addEventListener("click", e => { e.preventDefault(); document.getElementById("startBtn").click(); });
+
+// About 分頁
+document.getElementById("navAbout").addEventListener("click", e => 
+{
+  e.preventDefault();
+  document.getElementById("landing").classList.remove("active");
+  document.getElementById("about").classList.add("active");
+});
+document.getElementById("aboutBack").addEventListener("click", () => 
+{
+  document.getElementById("about").classList.remove("active");
+  document.getElementById("landing").classList.add("active");
+});

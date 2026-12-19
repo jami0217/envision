@@ -398,3 +398,16 @@ body::after {
 .nav-logo { font-size: 16px; font-weight: 900; }
 .nav-links { display: flex; gap: 28px; }
 .nav a:hover { color: #ffe600; }
+
+/* About 分頁 */
+#about.active {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+#about h2 { font-size: clamp(36px, 9vw, 90px); font-weight: 900; margin-bottom: 30px; }
+.about-text { max-width: 560px; line-height: 2; letter-spacing: 1px; margin-bottom: 30px; }
+.about-text p { margin-bottom: 16px; }
+.about-small { font-size: 12px; letter-spacing: 3px; color: #ffe600; }
