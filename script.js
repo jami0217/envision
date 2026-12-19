@@ -29,7 +29,7 @@ document.querySelectorAll("#energyOptions .option").forEach(btn =>
 
 // 讓選項四散在畫面上（格子法：不重疊、不擋標題）
 // 通用四散函式：格子法，不重疊、不擋標題/輸入框/NEXT
-function scatter(btnSelector, stepId, lastElSelector) 
+function scatter(btnSelector, stepId, lastElSelector, forceCols) 
 {
   const area = document.getElementById("create");
   const lastEl = document.querySelector("#" + stepId + " " + lastElSelector);
@@ -39,7 +39,7 @@ function scatter(btnSelector, stepId, lastElSelector)
   const bottom = window.innerHeight - 100;
   const width = area.clientWidth;
 
-  const cols = width < 600 ? 2 : 3;
+  const cols = forceCols || (width < 600 ? 2 : 3);
   const rows = Math.ceil(btns.length / cols);
   const cellW = (width - 40) / cols;
   const cellH = (bottom - top) / rows;
@@ -130,7 +130,7 @@ document.getElementById("nextBtn").addEventListener("click", () =>
     if (!choices.palette) return;
     s2.classList.remove("active");
     s3.classList.add("active");
-    scatter("#hashtagOptions .tag", "step3", "#hashtagInput");
+    scatter("#hashtagOptions .tag", "step3", "#hashtagInput", window.innerWidth < 600 ? 1 : 0);
   } else if (s3.classList.contains("active")) {
     if (choices.hashtag.length === 0) return;
     s3.classList.remove("active");
