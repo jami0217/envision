@@ -72,20 +72,20 @@ body {
 .circle { 
     width: 320px; height: 320px; 
     border-radius: 
-    50%; background: #ff6bda; 
+    50%; background: #ff9100; 
     top: -80px; left: -80px; 
 }
 .square { 
     width: 240px; height: 240px; 
     border-radius: 40%; 
-    background: #6af1e3; 
+    background: #26c5ff; 
     bottom: 40px; right: 6%; 
     transform: rotate(20deg); 
 }
 .triangle {
   width: 260px; height: 260px;
   border-radius: 50%;
-  background: #b68cfd;
+  background: #ff5858;
   bottom: -60px; left: 15%;
 }
 
