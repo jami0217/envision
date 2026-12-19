@@ -189,9 +189,9 @@ body::after {
 }
 .palette:hover { background: rgba(255,255,255,0.15); }
 .palette.selected { 
-    background: #ffe600; 
-    border-color: #ffe600; 
-    color: #000; 
+    background: #ba69ef; 
+    border-color: #ba69ef; 
+    color: #fff; 
 }
 
 .next-btn {
