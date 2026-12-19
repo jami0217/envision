@@ -27,41 +27,67 @@ document.querySelectorAll("#energyOptions .option").forEach(btn =>
   });
 });
 
-// 通用四散函式（防重疊版）
-function scatter(btnSelector, stepId, lastElSelector) 
+// 通用四散函式（找空位版：避開標題、輸入框、NEXT 和其他選項）
+function scatter(btnSelector, stepId) 
 {
+  window.scrollTo(0, 0);
   const area = document.getElementById("create");
-  const lastEl = document.querySelector("#" + stepId + " " + lastElSelector);
+  const aRect = area.getBoundingClientRect();
+  const W = area.clientWidth;
+  const H = window.innerHeight;
   const btns = Array.from(document.querySelectorAll(btnSelector));
 
-  const top = lastEl.getBoundingClientRect().bottom + 20;
-  const bottom = window.innerHeight - 90;
-  const width = area.clientWidth;
-  const small = width < 600;
-
-  // 依最寬的按鈕決定欄數，放不下就減少欄數
-  const maxBtnW = Math.max(...btns.map(b => b.offsetWidth));
-  const fit = Math.floor((width - 30) / (maxBtnW + 10));
-  const cols = Math.max(1, Math.min(small ? 2 : 3, fit));
-
-  const rows = Math.ceil(btns.length / cols);
-  const cellW = (width - 30) / cols;
-  const cellH = (bottom - top) / rows;
-
-  const cells = [];
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) cells.push({ r, c });
+  // 轉成相對於 #create 的矩形，並往外多留一點空間
+  function toRect(el, pad) {
+    const r = el.getBoundingClientRect();
+    return {
+      l: r.left - aRect.left - pad,
+      t: r.top - aRect.top - pad,
+      r: r.right - aRect.left + pad,
+      b: r.bottom - aRect.top + pad
+    };
   }
-  cells.sort(() => Math.random() - 0.5);
+  function hit(a, b) {
+    return !(a.r < b.l || a.l > b.r || a.b < b.t || a.t > b.b);
+  }
 
-  btns.forEach((btn, i) => {
-    const cell = cells[i];
-    const maxX = Math.max(0, cellW - btn.offsetWidth - 6);
-    const maxY = Math.max(0, cellH - btn.offsetHeight - 6);
-    const tilt = small ? 3 : 6;
-    btn.style.left = 15 + cell.c * cellW + Math.random() * maxX + "px";
-    btn.style.top = top + cell.r * cellH + Math.random() * maxY + "px";
-    btn.style.transform = "rotate(" + (Math.random() * tilt * 2 - tilt) + "deg)";
+  // 禁區：目前這一步的文字、輸入框，加上 NEXT 按鈕
+  const blocked = [];
+  document.querySelectorAll(
+    "#" + stepId + " .step-label, #" + stepId + " h2, #" + stepId + " #hashtagInput"
+  ).forEach(el => blocked.push(toRect(el, 14)));
+  blocked.push(toRect(document.getElementById("nextBtn"), 26));
+
+  const placed = [];
+  const margin = 12;
+
+  btns.forEach(btn => {
+    const w = btn.offsetWidth;
+    const h = btn.offsetHeight;
+    let best = null;
+
+    for (let n = 0; n < 400; n++) {
+      const x = margin + Math.random() * Math.max(0, W - w - margin * 2);
+      const y = margin + Math.random() * Math.max(0, H - h - margin * 2);
+      const box = { l: x - 8, t: y - 8, r: x + w + 8, b: y + h + 8 };
+
+      if (blocked.some(b => hit(box, b))) continue;
+      if (placed.some(p => hit(box, p))) continue;
+      best = { x, y, box };
+      break;
+    }
+
+    // 真的找不到空位就放在最下方（極少發生）
+    if (!best) {
+      const x = margin;
+      const y = H - h - margin;
+      best = { x, y, box: { l: x, t: y, r: x + w, b: y + h } };
+    }
+
+    placed.push(best.box);
+    btn.style.left = best.x + "px";
+    btn.style.top = best.y + "px";
+    btn.style.transform = "rotate(" + (Math.random() * 8 - 4) + "deg)";
   });
 }
 

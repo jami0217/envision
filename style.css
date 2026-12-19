@@ -366,3 +366,5 @@ body::after {
 .save-overlay img { max-width: 100%; max-height: 70vh; }
 
 .next-btn { white-space: nowrap; }
+
+#create.active { height: 100vh; height: 100dvh; overflow: hidden; }
